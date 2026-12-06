@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandoor House — Book a Table</title>
+<meta name="description" content="Book your dine-in or pickup time and pre-order from the menu in a quick chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
+<style>
+/* VOICE: warm, quick, front-of-house.
+   IDEA: the host's stand — you arrive, give a name and a time, you're in.
+   PICTURE: the live booking chat itself, large, beside the welcome.
+   COLOUR/TYPE: peacock teal ground, saffron accent, white; Rozha One + Inter.
+   LAYOUT: header, hero (welcome | chat), three steps, change/cancel note, footer. */
+:root{color-scheme:light dark;
+  --teal:#0d4744;--teal-2:#0a3532;--saffron:#f2a900;--saffron-2:#d99700;
+  --bg:light-dark(#ffffff,#0b1716);--ink:light-dark(#14211f,#e9f1ef);--muted:light-dark(#4b5b58,#a9bbb7);
+  --line:light-dark(#e3e9e7,#1f3331);--card:light-dark(#f5f8f7,#112321)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--teal);color:#fff;position:sticky;top:0;z-index:10;padding:0 max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{font-family:"Rozha One",Georgia,serif;font-size:26px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.cta{background:var(--saffron);color:#1b1400;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.cta:hover{background:var(--saffron-2)}
+.cta:focus-visible,.brand:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Tandoor House home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 12h20l-2 14a3 3 0 0 1-3 2.6H11A3 3 0 0 1 8 26z" fill="#f2a900"/><path d="M4 12h24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M12 8c0-2 2-2 2-4M17 8c0-2 2-2 2-4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      Tandoor House
+    </a>
+    <a class="cta" href="#book">Book now</a>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--teal);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(36px,5vw,52px);margin-top:8px}
+.lede{font-size:17px;color:#d6e6e3;max-width:34em;margin:18px 0 26px}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.facts li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.facts b{display:block;color:#fff}
+.facts span{color:#c4d8d4;font-size:15px}
+.dot{width:28px;height:28px;border-radius:50%;background:var(--saffron);color:#1b1400;display:grid;place-items:center;font-weight:600;font-size:14px}
+.chatbox{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);height:min(640px,78vh);min-height:480px;position:relative}
+#n8n-chat{position:absolute;inset:0}
+.chat-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#4b5b58;font-size:15px}
+.note{font-size:13px;color:#a9c6c1;margin-top:12px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.chatbox{height:72vh}}
+</style>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Tell us when you're coming. We'll have it ready.</h1>
+      <p class="lede">Book your arrival time for dine-in or pickup in a quick chat, and pre-order from the menu if you like. You'll get a Booking ID straight away.</p>
+      <ul class="facts">
+        <li><div class="dot">1</div><div><b>Dine-in or pickup</b><span>Pick a day and time, and how many people are coming.</span></div></li>
+        <li><div class="dot">2</div><div><b>Pre-order if you want</b><span>Ask what's on the menu, order now or decide when you arrive.</span></div></li>
+        <li><div class="dot">3</div><div><b>Keep your Booking ID</b><span>Use it with your phone number to change or cancel later.</span></div></li>
+      </ul>
+    </div>
+    <div id="book">
+      <div class="chatbox">
+        <div class="chat-fallback" id="fallback">Loading the booking assistant…</div>
+        <div id="n8n-chat"></div>
+      </div>
+      <p class="note">Your name, phone and booking details are saved so the restaurant can prepare for you.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.how h2{font-size:clamp(30px,3.6vw,40px);margin-bottom:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.ask{margin-top:6px;font-style:italic;color:var(--ink)}
+@media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how band">
+  <div class="wrap">
+    <h2>Things you can ask</h2>
+    <div class="grid3">
+      <div class="card"><h3>Book a time</h3><p>Give your name, phone, day, time and party size.</p><p class="ask">“Table for 4 tomorrow at 8 pm”</p></div>
+      <div class="card"><h3>Check the menu</h3><p>Prices and availability come straight from the restaurant's menu.</p><p class="ask">“What BBQ do you have?”</p></div>
+      <div class="card"><h3>Change or cancel</h3><p>Share your Booking ID and the phone number you booked with.</p><p class="ask">“Move BK-261206-193000 to 9 pm”</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--teal-2);color:#c4d8d4;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.foot a{color:#fff}
+</style>
+<footer class="foot band" style="padding-block:24px">
+  <div class="wrap">
+    <span>© <span id="yr"></span> Tandoor House</span>
+    <span>Sample restaurant name and menu for this demo.</span>
+    <a href="#book">Book a table</a>
+  </div>
+</footer>
+
+<style>
+#n8n-chat{
+  --chat--color--primary:#f2a900;--chat--color--primary-shade-50:#d99700;--chat--color--primary--shade-100:#bf8500;
+  --chat--color--secondary:#0d4744;--chat--color-secondary-shade-50:#0a3532;
+  --chat--color-dark:#14211f;--chat--color-light:#f5f8f7;
+  --chat--font-family:Inter,system-ui,sans-serif;
+  --chat--border-radius:12px;
+  --chat--header--background:#0a3532;--chat--header--color:#fff;
+  --chat--heading--font-size:1.5em;
+  --chat--message--bot--background:#eef4f2;--chat--message--bot--color:#14211f;
+  --chat--message--user--background:#0d4744;--chat--message--user--color:#fff;
+  --chat--message--font-size:15.5px;
+  --chat--input--font-size:16px;
+}
+</style>
+<script type="module">
+{
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const WEBHOOK_URL = 'https://ali0926.app.n8n.cloud/webhook/92e7d326-cee8-4388-93c8-26d2b1c654a7/chat';
+  const fallback = document.getElementById('fallback');
+  try {
+    const { createChat } = await import('https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js');
+    createChat({
+      webhookUrl: WEBHOOK_URL,
+      target: '#n8n-chat',
+      mode: 'fullscreen',
+      loadPreviousSession: false,
+      showWelcomeScreen: false,
+      defaultLanguage: 'en',
+      initialMessages: [
+        'Hi! I can book your arrival time for dine-in or pickup, and take a food pre-order from our menu.',
+        'What day and time would you like to come?'
+      ],
+      i18n: { en: {
+        title: 'Book with us',
+        subtitle: 'Dine-in or pickup. Usually takes a minute.',
+        footer: '',
+        getStarted: 'New booking',
+        inputPlaceholder: 'e.g. Table for 2 tomorrow at 8 pm'
+      } }
+    });
+    fallback.remove();
+  } catch (e) {
+    fallback.textContent = 'The booking assistant could not load. Please refresh the page or try again shortly.';
+  }
+}
+</script>
+</body>
+</html>
